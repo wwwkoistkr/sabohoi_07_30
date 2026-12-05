@@ -56,7 +56,7 @@ state = {
 - **권한 분리**: `isAdmin` 플래그. 일반 사용자는 빈 칸에 새 입력만 가능,
   이미 값이 있는 칸은 readonly(잠금). 관리자만 수정·삭제·초기화 가능.
   - `inputCls()`가 잠금 클래스 부여, 입력 핸들러에서 재차 차단.
-- **관리자 로그인**: `ADMIN_ID = 'admin'`, `ADMIN_PW = 'admin1234'`.
+- **관리자 로그인**: 아이디 `admin`, 비밀번호는 서버 측 설정값으로만 관리(저장소에 기재하지 않음).
   `tryLogin()` / `openAdmin()` / `closeAdmin()`.
 - **자료실**: `renderAssets()`, 이미지 add(FileReader→base64)/delete/크게보기.
 - **CSV/백업/복원**: `exportCsv()`, 백업(JSON `state` 통째로), 복원(파일→state).
@@ -119,7 +119,7 @@ npx wrangler pages deploy dist --project-name golf-penalty --branch main
   - `DELETE /api/assets/:id`→ 삭제 (헤더 `x-admin-key` 필요)
 - **쓰기 보호**: `checkAdmin()`가 `x-admin-key` 헤더를 secret `ADMIN_KEY`와 비교.
   - 프론트(app.js)는 관리자 로그인 시 입력한 비밀번호를 `adminKey`에 저장해 헤더로 보냄.
-  - 로컬 개발: `.dev.vars`의 `ADMIN_KEY`(=admin1234). 깃 커밋 안 됨.
+  - 로컬 개발: `.dev.vars`의 `ADMIN_KEY`(값은 로컬에서만 지정). 깃 커밋 안 됨.
   - 프로덕션: `npx wrangler pages secret put ADMIN_KEY --project-name golf-penalty` 로 설정.
   - ⚠️ 관리자 PW를 바꾸면 app.js의 `ADMIN_PW`와 서버 secret `ADMIN_KEY`를 **둘 다** 바꿔야 함(일치 필요).
 - **R2 바인딩**: wrangler.jsonc `r2_buckets` → binding `ASSETS_BUCKET`, bucket `golf-penalty-assets`.
